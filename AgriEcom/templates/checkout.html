@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Checkout</h1>
+        
+        <div class="row">
+            <!-- Checkout Form -->
+            <div class="col-8">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-shipping-fast"></i>
+                        Shipping Information
+                    </h3>
+                    
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="full_name">Full Name *</label>
+                                    <input type="text" id="full_name" name="full_name" class="form-control" 
+                                           value="{{ user.username if user and user.username is defined else '' }}" required>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-control" 
+                                           value="{{ user.email if user and user.email is defined else '' }}" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="shipping_address">Shipping Address *</label>
+                            <textarea id="shipping_address" name="shipping_address" class="form-control" 
+                                      rows="3" placeholder="Enter your complete shipping address" required>{% if user and user.address is defined %}{{ user.address }}{% endif %}</textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" 
+                                           value="{% if user and user.phone is defined %}{{ user.phone }}{% endif %}" required>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="zip_code">ZIP Code *</label>
+                                    <input type="text" id="zip_code" name="zip_code" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="country">Country *</label>
+                                    <select id="country" name="country" class="form-control" required>
+                                        <option value="">Select Country</option>
+                                        <option value="PK">Pakistan</option>
+                                        <option value="IN">India</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="AU">Australia</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-credit-card"></i>
+                        Payment Method
+                    </h3>
+                    
+                    <div class="form-group">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="payment_method" value="credit_card" checked>
+                                <i class="fas fa-credit-card"></i> Credit Card
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="payment_method" value="paypal">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="payment_method" value="cash">
+                                <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Credit Card Form (shown by default) -->
+                    <div id="credit-card-form">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="card_number">Card Number *</label>
+                                    <input type="text" id="card_number" name="card_number" class="form-control" 
+                                           placeholder="1234 5678 9012 3456">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="expiry_date">Expiry Date *</label>
+                                    <input type="text" id="expiry_date" name="expiry_date" class="form-control" 
+                                           placeholder="MM/YY">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" class="form-control" 
+                                           placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card_holder">Card Holder Name *</label>
+                            <input type="text" id="card_holder" name="card_holder" class="form-control" 
+                                   value="{{ user.username if user and user.username is defined else '' }}">
+                        </div>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" required>
+                            <span>I agree to the <a href="#" style="color: var(--primary);">Terms and Conditions</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        <i class="fas fa-lock"></i>
+                        Place Order - ${{ "%.2f"|format(total) if total is defined else "0.00" }}
+                    </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-4">
+                <div class="cart-summary">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Order Summary</h3>
+                    
+                    {% for item in cart_items %}
+                    <div class="summary-row" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: bold;">
+                                {{ item.product.name if (item is mapping and item.product is defined and item.product.name is defined) else 'Product Name' }}
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-light);">
+                                Qty: {{ item.quantity if (item is mapping and item.quantity is defined) else 1 }} × 
+                                ${{ "%.2f"|format(item.product.price) if (item is mapping and item.product is defined and item.product.price is defined) else "0.00" }}
+                            </div>
+                        </div>
+                        <span style="font-weight: bold;">
+                            ${{ "%.2f"|format(item.total) if (item is mapping and item.total is defined) else "0.00" }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>${{ "%.2f"|format(subtotal) if subtotal is defined else "0.00" }}</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>
+                            {% if shipping is defined and shipping > 0 %}
+                                ${{ "%.2f"|format(shipping) }}
+                            {% else %}
+                                FREE
+                            {% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span>${{ "%.2f"|format((subtotal * 0.08) if subtotal is defined else 0) }}</span>
+                    </div>
+                    
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span>
+                            ${{ "%.2f"|format(
+                                (total + (subtotal * 0.08)) 
+                                if (total is defined and subtotal is defined) 
+                                else (total if total is defined else (subtotal if subtotal is defined else 0))
+                            ) }}
+                        </span>
+                    </div>
+
+                    <!-- Delivery Estimate -->
+                    <div style="background: var(--gray-light); padding: 1rem; border-radius: 10px; margin-top: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-truck"></i>
+                            Delivery Estimate
+                        </h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">
+                            <i class="fas fa-calendar-check"></i>
+                            Estimated delivery: 2-3 business days
+                        </p>
+                    </div>
+
+                    <!-- Support Info -->
+                    <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                        <p style="font-size: 0.9rem; color: var(--text-light);">
+                            <i class="fas fa-headset"></i><br>
+                            <strong>Need Help?</strong><br>
+                            Call us: 0316-3506800<br>
+                            Email: support@newstartagri.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Payment method toggle
+    const paymentMethods = document.querySelectorAll('input[name="payment_method"]');
+    const creditCardForm = document.getElementById('credit-card-form');
+    const creditCardFields = creditCardForm.querySelectorAll('[name="card_number"], [name="expiry_date"], [name="cvv"], [name="card_holder"]');
+    
+    // Make credit card fields required by default
+    creditCardFields.forEach(field => {
+        field.required = true;
+    });
+
+    paymentMethods.forEach(method => {
+        method.addEventListener('change', function() {
+            if (this.value === 'credit_card') {
+                creditCardForm.style.display = 'block';
+                // Make credit card fields required
+                creditCardFields.forEach(field => {
+                    field.required = true;
+                });
+            } else {
+                creditCardForm.style.display = 'none';
+                // Remove required from credit card fields for other payment methods
+                creditCardFields.forEach(field => {
+                    field.required = false;
+                });
+            }
+        });
+    });
+
+    // Form validation
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const requiredFields = this.querySelectorAll('[required]');
+        let valid = true;
+
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                valid = false;
+                field.style.borderColor = '#dc3545';
+                
+                // Add error message
+                let errorMsg = field.parentNode.querySelector('.error-message');
+                if (!errorMsg) {
+                    errorMsg = document.createElement('div');
+                    errorMsg.className = 'error-message';
+                    errorMsg.style.color = '#dc3545';
+                    errorMsg.style.fontSize = '0.8rem';
+                    errorMsg.style.marginTop = '0.25rem';
+                    errorMsg.textContent = 'This field is required';
+                    field.parentNode.appendChild(errorMsg);
+                }
+            } else {
+                field.style.borderColor = '';
+                const errorMsg = field.parentNode.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.remove();
+                }
+            }
+        });
+
+        if (!valid) {
+            e.preventDefault();
+            // Scroll to first error
+            const firstError = this.querySelector('[required]:invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+    });
+
+    // Auto-format card number
+    const cardNumber = document.getElementById('card_number');
+    if (cardNumber) {
+        cardNumber.addEventListener('input', function() {
+            let value = this.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let matches = value.match(/\d{4,16}/g);
+            let match = matches && matches[0] || '';
+            let parts = [];
+            
+            for (let i = 0; i < match.length; i += 4) {
+                parts.push(match.substring(i, i + 4));
+            }
+            
+            if (parts.length) {
+                this.value = parts.join(' ');
+            }
+        });
+    }
+
+    // Auto-format expiry date
+    const expiryDate = document.getElementById('expiry_date');
+    if (expiryDate) {
+        expiryDate.addEventListener('input', function() {
+            let value = this.value.replace(/[^0-9]/g, '');
+            if (value.length >= 2) {
+                this.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+        });
+    }
+
+    // CVV validation (only numbers, max 4 digits)
+    const cvv = document.getElementById('cvv');
+    if (cvv) {
+        cvv.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 4);
+        });
+    }
+});
+</script>
+
+<style>
+.error-message {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.form-control:invalid {
+    border-color: #dc3545;
+}
+
+.form-control:valid {
+    border-color: #28a745;
+}
+</style>
+{% endblock %}

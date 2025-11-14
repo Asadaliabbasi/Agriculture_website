@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Product Images -->
+            <div class="col-6">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" 
+                         class="product-image" style="width: 100%; height: 400px; object-fit: cover; cursor: zoom-in;">
+                    
+                    <!-- Additional Images -->
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" 
+                             style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid var(--primary);">
+                        <img src="https://picsum.photos/80/80?random={{ product.id }}1" 
+                             style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid var(--border);">
+                        <img src="https://picsum.photos/80/80?random={{ product.id }}2" 
+                             style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid var(--border);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-6">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    {% if product.original_price and product.original_price > product.price %}
+                    <div class="product-badge" style="position: static; display: inline-block; margin-bottom: 1rem;">Sale</div>
+                    {% endif %}
+                    
+                    <h1 style="color: var(--text); margin-bottom: 1rem;">{{ product.name }}</h1>
+                    
+                    <div class="product-price" style="margin-bottom: 1.5rem;">
+                        <span class="current-price" style="font-size: 2rem;">${{ "%.2f"|format(product.price) }}</span>
+                        {% if product.original_price and product.original_price > product.price %}
+                        <span class="original-price" style="font-size: 1.5rem;">${{ "%.2f"|format(product.original_price) }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 1.5rem;">
+                        <span class="badge badge-primary">
+                            <i class="fas fa-tag"></i> {{ product.category }}
+                        </span>
+                        <span style="color: {{ 'var(--primary)' if product.stock > 10 else 'var(--accent)' if product.stock > 0 else 'var(--text-light)' }};">
+                            <i class="fas fa-box"></i> 
+                            {% if product.stock > 10 %}
+                                In Stock ({{ product.stock }} available)
+                            {% elif product.stock > 0 %}
+                                Low Stock ({{ product.stock }} left)
+                            {% else %}
+                                Out of Stock
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <p style="line-height: 1.8; color: var(--text-light); margin-bottom: 2rem;">
+                        {{ product.description }}
+                    </p>
+
+                    <!-- Add to Cart Section -->
+                    <div style="background: var(--gray-light); padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                        <div class="quantity-controls" style="justify-content: center; margin-bottom: 1rem;">
+                            <label style="font-weight: bold; margin-right: 1rem;">Quantity:</label>
+                            <button class="quantity-btn">-</button>
+                            <input type="number" value="1" min="1" max="{{ product.stock }}" 
+                                   class="quantity-input form-control" style="width: 80px; text-align: center;">
+                            <button class="quantity-btn">+</button>
+                        </div>
+                        
+                        {% if product.stock > 0 %}
+                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" 
+                           class="btn btn-success add-to-cart" 
+                           data-product-id="{{ product.id }}"
+                           style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart - ${{ "%.2f"|format(product.price) }}
+                        </a>
+                        {% else %}
+                        <button class="btn btn-danger" style="width: 100%; padding: 15px; font-size: 1.1rem;" disabled>
+                            <i class="fas fa-times-circle"></i>
+                            Out of Stock
+                        </button>
+                        {% endif %}
+                    </div>
+
+                    <!-- Product Features -->
+                    <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Product Features</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> 100% Organic & Natural</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Farm Fresh Quality</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> No Pesticides Used</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Sustainable Farming</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div style="margin-top: 3rem;">
+            <div style="background: var(--white); border-radius: 15px; box-shadow: var(--shadow); overflow: hidden;">
+                <div style="display: flex; border-bottom: 1px solid var(--border);">
+                    <button class="tab-btn active" style="flex: 1; padding: 1rem; border: none; background: none; cursor: pointer; border-bottom: 3px solid var(--primary);">
+                        Description
+                    </button>
+                    <button class="tab-btn" style="flex: 1; padding: 1rem; border: none; background: none; cursor: pointer;">
+                        Reviews (24)
+                    </button>
+                    <button class="tab-btn" style="flex: 1; padding: 1rem; border: none; background: none; cursor: pointer;">
+                        Shipping Info
+                    </button>
+                </div>
+                
+                <div style="padding: 2rem;">
+                    <div class="tab-content active">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">About This Product</h3>
+                        <p style="line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem;">
+                            {{ product.description }}
+                        </p>
+                        <p style="line-height: 1.8; color: var(--text-light);">
+                            Our {{ product.name }} are carefully selected and harvested at peak ripeness to ensure 
+                            maximum flavor and nutritional value. Grown using sustainable farming practices that 
+                            protect the environment and promote soil health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        {% if related_products %}
+        <div style="margin-top: 4rem;">
+            <h2 class="section-title">Related Products</h2>
+            <div class="products-grid">
+                {% for product in related_products %}
+                <div class="product-card fade-in">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description[:80] }}...</p>
+                    <div class="product-price">
+                        <span class="current-price">${{ "%.2f"|format(product.price) }}</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline" style="color: var(--text); border-color: var(--border);">
+                            <i class="fas fa-eye"></i>
+                            View
+                        </a>
+                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Tab functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabBtns.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons and contents
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked button and corresponding content
+            btn.classList.add('active');
+            if (tabContents[index]) {
+                tabContents[index].classList.add('active');
+            }
+        });
+    });
+
+    // Quantity controls
+    const quantityInput = document.querySelector('.quantity-input');
+    const minusBtn = quantityInput?.previousElementSibling;
+    const plusBtn = quantityInput?.nextElementSibling;
+
+    if (minusBtn && plusBtn) {
+        minusBtn.addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        });
+
+        plusBtn.addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            const maxStock = parseInt(quantityInput.max);
+            if (currentValue < maxStock) {
+                quantityInput.value = currentValue + 1;
+            }
+        });
+    }
+
+    // Image gallery
+    const mainImage = document.querySelector('.product-image');
+    const thumbnails = document.querySelectorAll('.product-image ~ div img');
+    
+    thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            mainImage.src = thumb.src;
+            // Update active thumbnail
+            thumbnails.forEach(t => t.style.borderColor = 'var(--border)');
+            thumb.style.borderColor = 'var(--primary)';
+        });
+    });
+});
+</script>
+
+<style>
+.tab-btn {
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: var(--gray-light);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+}
+</style>
+{% endblock %}

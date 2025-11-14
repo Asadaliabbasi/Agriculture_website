@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content fade-in">
+        <h1>Fresh From Farm to Your Table</h1>
+        <p>Discover the finest selection of organic, farm-fresh products delivered directly to your doorstep. Experience the taste of pure, natural goodness.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('products') }}" class="btn btn-primary">
+                <i class="fas fa-shopping-bag"></i>
+                Shop Now
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline">
+                <i class="fas fa-play-circle"></i>
+                Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="features-grid">
+        <div class="feature-card fade-in">
+            <div class="feature-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h3>100% Organic</h3>
+            <p>All our products are certified organic and grown without harmful pesticides or chemicals.</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+            <div class="feature-icon">
+                <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>Fresh products delivered to your doorstep within 24 hours of harvesting.</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+            <div class="feature-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <h3>Best Prices</h3>
+            <p>Farm-direct prices without middlemen. Quality products at affordable rates.</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+            <div class="feature-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3>Quality Guarantee</h3>
+            <p>We guarantee the freshness and quality of all our products or your money back.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid">
+        {% for product in featured_products %}
+        <div class="product-card fade-in">
+            {% if product.original_price and product.original_price > product.price %}
+            <div class="product-badge">Sale</div>
+            {% endif %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+            <h3>{{ product.name }}</h3>
+            <p class="product-description">{{ product.description[:80] }}...</p>
+            <div class="product-price">
+                <span class="current-price">${{ "%.2f"|format(product.price) }}</span>
+                {% if product.original_price and product.original_price > product.price %}
+                <span class="original-price">${{ "%.2f"|format(product.original_price) }}</span>
+                {% endif %}
+            </div>
+            <div class="product-actions">
+                <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline" style="color: var(--text); border-color: var(--border);">
+                    <i class="fas fa-eye"></i>
+                    View
+                </a>
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                    <i class="fas fa-cart-plus"></i>
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('products') }}" class="btn btn-success">
+            <i class="fas fa-store"></i>
+            View All Products
+        </a>
+    </div>
+</section>
+
+<!-- Latest Products -->
+<section class="section" style="background: var(--gray-light);">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="products-grid">
+        {% for product in latest_products %}
+        <div class="product-card fade-in">
+            <div class="product-badge" style="background: var(--primary);">New</div>
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+            <h3>{{ product.name }}</h3>
+            <p class="product-description">{{ product.description[:80] }}...</p>
+            <div class="product-price">
+                <span class="current-price">${{ "%.2f"|format(product.price) }}</span>
+            </div>
+            <div class="product-actions">
+                <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline" style="color: var(--text); border-color: var(--border);">
+                    <i class="fas fa-eye"></i>
+                    View
+                </a>
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                    <i class="fas fa-cart-plus"></i>
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="section">
+    <h2 class="section-title">From Our Blog</h2>
+    <div class="blogs-grid">
+        {% for blog in blogs %}
+        <div class="blog-card fade-in">
+            <img src="{{ blog.image_url }}" alt="{{ blog.title }}" class="blog-image" loading="lazy">
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-folder"></i> {{ blog.category }}</span>
+                    <span><i class="fas fa-calendar"></i> {{ blog.created_at.strftime('%b %d, %Y') }}</span>
+                </div>
+                <h3>{{ blog.title }}</h3>
+                <p>{{ blog.excerpt or blog.content[:120] }}...</p>
+                <a href="{{ url_for('blog_detail', id=blog.id) }}" class="btn btn-outline" style="margin-top: 1rem;">
+                    Read More
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="{{ url_for('blogs') }}" class="btn btn-success">
+            <i class="fas fa-newspaper"></i>
+            Read All Articles
+        </a>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section style="background: var(--primary); color: var(--white); padding: 80px 2rem; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Stay Updated</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+            Subscribe to our newsletter and get the latest updates on new products, special offers, and farming tips.
+        </p>
+        <form style="display: flex; gap: 1rem; max-width: 400px; margin: 0 auto;">
+            <input type="email" placeholder="Enter your email" 
+                   style="flex: 1; padding: 12px 15px; border: none; border-radius: 50px; font-size: 1rem;"
+                   required>
+            <button type="submit" class="btn btn-secondary" style="background: var(--secondary); color: var(--white);">
+                <i class="fas fa-paper-plane"></i>
+                Subscribe
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

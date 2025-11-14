@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Products - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Our Products</h1>
+        
+        <!-- Search and Filter Section -->
+        <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 3rem;">
+            <div class="row">
+                <div class="col-6">
+                    <form method="GET" id="search-form" class="d-flex gap-1">
+                        <input type="text" name="search" placeholder="Search products..." 
+                               value="{{ request.args.get('search', '') }}" class="form-control"
+                               style="flex: 1;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </form>
+                </div>
+                <div class="col-6">
+                    <select onchange="location = this.value;" class="form-control">
+                        <option value="{{ url_for('products') }}">All Categories</option>
+                        {% for category in categories %}
+                        <option value="{{ url_for('products', category=category[0]) }}"
+                                {% if request.args.get('category') == category[0] %}selected{% endif %}>
+                            {{ category[0] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Price Filter -->
+            <div class="price-filter" style="margin-top: 1.5rem;">
+                <h4 style="margin-bottom: 1rem; color: var(--primary);">Filter by Price</h4>
+                <div class="price-inputs">
+                    <input type="number" class="min-price form-control" placeholder="Min Price" min="0">
+                    <input type="number" class="max-price form-control" placeholder="Max Price" min="0">
+                </div>
+                <div class="price-display">$0 - $100</div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card fade-in">
+                {% if product.original_price and product.original_price > product.price %}
+                <div class="product-badge">Sale</div>
+                {% endif %}
+                {% if product.featured %}
+                <div class="product-badge" style="background: var(--primary); top: 3.5rem;">Featured</div>
+                {% endif %}
+                
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+                <h3>{{ product.name }}</h3>
+                <p class="product-description">{{ product.description[:100] }}...</p>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <span class="badge" style="background: var(--gray-light); color: var(--text);">
+                        {{ product.category }}
+                    </span>
+                    <span style="color: var(--text-light); font-size: 0.9rem;">
+                        <i class="fas fa-box"></i> {{ product.stock }} in stock
+                    </span>
+                </div>
+                
+                <div class="product-price">
+                    <span class="current-price">${{ "%.2f"|format(product.price) }}</span>
+                    {% if product.original_price and product.original_price > product.price %}
+                    <span class="original-price">${{ "%.2f"|format(product.original_price) }}</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-actions">
+                    <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline" style="color: var(--text); border-color: var(--border);">
+                        <i class="fas fa-eye"></i>
+                        View
+                    </a>
+                    <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                        <i class="fas fa-cart-plus"></i>
+                        Add to Cart
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+                <i class="fas fa-search" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+                <h3 style="color: var(--text-light); margin-bottom: 1rem;">No products found</h3>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">
+                    {% if request.args.get('search') %}
+                        No products match your search "{{ request.args.get('search') }}"
+                    {% elif request.args.get('category') %}
+                        No products found in category "{{ request.args.get('category') }}"
+                    {% else %}
+                        No products available at the moment
+                    {% endif %}
+                </p>
+                <a href="{{ url_for('products') }}" class="btn btn-primary">
+                    <i class="fas fa-refresh"></i>
+                    View All Products
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination (Optional) -->
+        {% if products %}
+        <div style="text-align: center; margin-top: 3rem;">
+            <div style="display: inline-flex; gap: 0.5rem; background: var(--white); padding: 1rem; border-radius: 10px; box-shadow: var(--shadow);">
+                <button class="btn btn-outline" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Previous
+                </button>
+                <span style="padding: 0.5rem 1rem; background: var(--primary); color: var(--white); border-radius: 5px;">1</span>
+                <button class="btn btn-outline">
+                    Next
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,588 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}Edit Product{% else %}Add Product{% endif %} - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-3">
+                {% include "admin/sidebar.html" %}
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-9">
+                <!-- Header -->
+                <div class="admin-header">
+                    <div class="header-content">
+                        <h1 class="admin-title">
+                            {% if product %}
+                                <i class="fas fa-edit"></i>
+                                Edit Product
+                            {% else %}
+                                <i class="fas fa-plus"></i>
+                                Add New Product
+                            {% endif %}
+                        </h1>
+                        <p class="admin-subtitle">
+                            {% if product %}
+                                Update product information
+                            {% else %}
+                                Add a new product to your store
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Product Form -->
+                <div class="admin-card">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="form-row">
+                            <div class="form-main">
+                                <!-- Basic Information -->
+                                <div class="form-section">
+                                    <h3 class="section-title">Basic Information</h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">Product Name *</label>
+                                        <input type="text" id="name" name="name" class="form-control" 
+                                               value="{{ product.name if product }}" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="description" class="form-label">Description *</label>
+                                        <textarea id="description" name="description" class="form-control" 
+                                                  rows="4" required>{{ product.description if product }}</textarea>
+                                    </div>
+                                    
+                                    <div class="form-row-inner">
+                                        <div class="form-col">
+                                            <div class="form-group">
+                                                <label for="category" class="form-label">Category *</label>
+                                                <select id="category" name="category" class="form-control" required>
+                                                    <option value="">Select Category</option>
+                                                    {% for category in categories %}
+                                                    <option value="{{ category }}" 
+                                                            {% if product and product.category == category %}selected{% endif %}>
+                                                        {{ category }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col">
+                                            <div class="form-group">
+                                                <label for="stock" class="form-label">Stock Quantity *</label>
+                                                <input type="number" id="stock" name="stock" class="form-control" 
+                                                       value="{{ product.stock if product else 0 }}" min="0" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pricing -->
+                                <div class="form-section">
+                                    <h3 class="section-title">Pricing</h3>
+                                    
+                                    <div class="form-row-inner">
+                                        <div class="form-col">
+                                            <div class="form-group">
+                                                <label for="price" class="form-label">Current Price *</label>
+                                                <input type="number" id="price" name="price" class="form-control" 
+                                                       step="0.01" min="0" value="{{ product.price if product }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-col">
+                                            <div class="form-group">
+                                                <label for="original_price" class="form-label">Original Price</label>
+                                                <input type="number" id="original_price" name="original_price" 
+                                                       class="form-control" step="0.01" min="0"
+                                                       value="{{ product.original_price if product and product.original_price }}">
+                                                <small class="form-text">Leave empty if no discount</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Image URL -->
+                                <div class="form-section">
+                                    <h3 class="section-title">Product Image</h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="image_url" class="form-label">Image URL</label>
+                                        <input type="url" id="image_url" name="image_url" class="form-control" 
+                                               value="{{ product.image_url if product }}" 
+                                               placeholder="https://example.com/image.jpg">
+                                        <small class="form-text">
+                                            Enter image URL or upload an image below
+                                        </small>
+                                    </div>
+                                    
+                                    <!-- Image Upload (Optional) -->
+                                    <div class="form-group">
+                                        <label for="image_upload" class="form-label">Upload Image</label>
+                                        <input type="file" id="image_upload" name="image" class="form-control" 
+                                               accept="image/*">
+                                        <small class="form-text">
+                                            Supported formats: JPG, PNG, GIF. Max size: 5MB
+                                        </small>
+                                    </div>
+                                    
+                                    <!-- Image Preview -->
+                                    {% if product and product.image_url %}
+                                    <div class="current-image">
+                                        <label class="form-label">Current Image:</label>
+                                        <img src="{{ product.image_url }}" alt="Product Image" class="image-preview">
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-sidebar">
+                                <!-- Settings -->
+                                <div class="settings-card">
+                                    <h3 class="section-title">Settings</h3>
+                                    
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="featured" 
+                                                   {% if product and product.featured %}checked{% endif %}>
+                                            <span class="checkbox-text">Featured Product</span>
+                                        </label>
+                                        <small class="form-text">
+                                            Featured products appear on the homepage
+                                        </small>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save"></i>
+                                            {% if product %}
+                                                Update Product
+                                            {% else %}
+                                                Add Product
+                                            {% endif %}
+                                        </button>
+                                        
+                                        <a href="{{ url_for('admin_products') }}" 
+                                           class="btn btn-secondary btn-block">
+                                            <i class="fas fa-arrow-left"></i>
+                                            Cancel
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Product Preview -->
+                                <div class="preview-card">
+                                    <h3 class="section-title">Preview</h3>
+                                    <div class="preview-content">
+                                        <div id="preview-image" class="preview-image-placeholder">
+                                            <i class="fas fa-image"></i>
+                                        </div>
+                                        <div id="preview-name" class="preview-name">
+                                            Product Name
+                                        </div>
+                                        <div id="preview-price" class="preview-price">
+                                            ₹0.00
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Layout Styles */
+.section {
+    padding: 20px 0;
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.col-3 {
+    flex: 0 0 250px;
+}
+
+.col-9 {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Header Styles */
+.admin-header {
+    margin-bottom: 2rem;
+    padding: 0;
+}
+
+.admin-title {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-subtitle {
+    color: #7f8c8d;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Card Styles */
+.admin-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+/* Form Layout */
+.form-row {
+    display: flex;
+    gap: 2rem;
+}
+
+.form-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-sidebar {
+    flex: 0 0 350px;
+}
+
+.form-row-inner {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-col {
+    flex: 1;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.section-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-control:hover {
+    border-color: #bdc3c7;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+.form-text {
+    display: block;
+    margin-top: 0.5rem;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+/* Checkbox */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-text {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* Sidebar Cards */
+.settings-card,
+.preview-card {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.preview-card {
+    background: white;
+    border: 2px solid #e9ecef;
+}
+
+/* Form Actions */
+.form-actions {
+    margin-top: 2rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-block {
+    width: 100%;
+    display: flex;
+}
+
+.btn-primary {
+    background: #28a745;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    margin-top: 0.75rem;
+}
+
+.btn-secondary:hover {
+    background: #545b62;
+    transform: translateY(-2px);
+}
+
+/* Image Preview */
+.current-image {
+    margin-top: 1rem;
+}
+
+.image-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    border: 2px solid #e9ecef;
+}
+
+/* Live Preview */
+.preview-content {
+    text-align: center;
+}
+
+.preview-image-placeholder {
+    width: 100%;
+    height: 150px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border: 2px dashed #dee2e6;
+    color: #6c757d;
+    font-size: 2rem;
+}
+
+.preview-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.preview-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.preview-price {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-sidebar {
+        flex: none;
+        width: 100%;
+    }
+    
+    .form-row-inner {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+    
+    .col-3 {
+        flex: none;
+        width: 100%;
+    }
+    
+    .admin-card {
+        padding: 1.5rem;
+    }
+    
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+    }
+}
+
+/* Focus States */
+.form-control:focus,
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+/* Animation for preview */
+.preview-content {
+    transition: all 0.3s ease;
+}
+
+.preview-content:hover {
+    transform: translateY(-2px);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Live preview
+    const nameInput = document.getElementById('name');
+    const priceInput = document.getElementById('price');
+    const imageUrlInput = document.getElementById('image_url');
+    const previewName = document.getElementById('preview-name');
+    const previewPrice = document.getElementById('preview-price');
+    const previewImage = document.getElementById('preview-image');
+
+    // Update preview when inputs change
+    nameInput.addEventListener('input', function() {
+        previewName.textContent = this.value || 'Product Name';
+    });
+
+    priceInput.addEventListener('input', function() {
+        previewPrice.textContent = '₹' + (parseFloat(this.value) || 0).toFixed(2);
+    });
+
+    imageUrlInput.addEventListener('input', function() {
+        if (this.value) {
+            previewImage.innerHTML = `<img src="${this.value}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+        } else {
+            previewImage.innerHTML = '<i class="fas fa-image" style="font-size: 2rem; color: #6c757d;"></i>';
+        }
+    });
+
+    // Image upload preview
+    const imageUpload = document.getElementById('image_upload');
+    imageUpload.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.innerHTML = `<img src="${e.target.result}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+            };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    // Initialize preview with existing values
+    if (nameInput.value) {
+        previewName.textContent = nameInput.value;
+    }
+    if (priceInput.value) {
+        previewPrice.textContent = '₹' + parseFloat(priceInput.value).toFixed(2);
+    }
+    if (imageUrlInput.value) {
+        previewImage.innerHTML = `<img src="${imageUrlInput.value}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+    }
+});
+</script>
+{% endblock %}

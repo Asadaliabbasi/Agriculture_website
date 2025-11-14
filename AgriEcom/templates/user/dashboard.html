@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-3">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+                            <i class="fas fa-user" style="color: white; font-size: 2rem;"></i>
+                        </div>
+                        <h4 style="margin-bottom: 0.5rem;">{{ user.username }}</h4>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin: 0;">Member since {{ user.created_at.strftime('%b %Y') }}</p>
+                    </div>
+                    
+                    <nav>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_dashboard') }}" 
+                                   class="btn {{ 'btn-success' if request.endpoint == 'user_dashboard' else 'btn-outline' }}" 
+                                   style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_orders') }}" 
+                                   class="btn {{ 'btn-success' if request.endpoint == 'user_orders' else 'btn-outline' }}" 
+                                   style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    My Orders
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_profile') }}" 
+                                   class="btn {{ 'btn-success' if request.endpoint == 'user_profile' else 'btn-outline' }}" 
+                                   style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-user-edit"></i>
+                                    Profile
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('logout') }}" class="btn btn-outline" style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-9">
+                <!-- Welcome Section -->
+                <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                    <h1 style="margin-bottom: 0.5rem;">Welcome back, {{ user.username }}! 👋</h1>
+                    <p style="margin: 0; opacity: 0.9;">Here's what's happening with your account today.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_orders }}</div>
+                        <div class="stat-label">Total Orders</div>
+                        <i class="fas fa-shopping-bag" style="font-size: 2rem; color: var(--primary-light); margin-top: 1rem;"></i>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">${{ "%.2f"|format(user.orders|sum(attribute='total_amount') if user.orders else 0) }}</div>
+                        <div class="stat-label">Total Spent</div>
+                        <i class="fas fa-dollar-sign" style="font-size: 2rem; color: var(--primary-light); margin-top: 1rem;"></i>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">{{ (user.orders|selectattr('status', 'equalto', 'completed')|list|length) if user.orders else 0 }}</div>
+                        <div class="stat-label">Completed Orders</div>
+                        <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--primary-light); margin-top: 1rem;"></i>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">{{ (user.orders|selectattr('status', 'equalto', 'pending')|list|length) if user.orders else 0 }}</div>
+                        <div class="stat-label">Pending Orders</div>
+                        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary-light); margin-top: 1rem;"></i>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary); margin: 0;">Recent Orders</h3>
+                        <a href="{{ url_for('user_orders') }}" class="btn btn-outline btn-sm">
+                            View All
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    {% if orders %}
+                    <div class="table">
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td>#{{ order.id }}</td>
+                                    <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                                    <td>${{ "%.2f"|format(order.total_amount) }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if order.status == 'completed' %}badge-success
+                                            {% elif order.status == 'pending' %}badge-warning
+                                            {% elif order.status == 'shipped' %}badge-info
+                                            {% else %}badge-danger{% endif %}">
+                                            {{ order.status|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('user_orders') }}" class="btn btn-outline btn-sm">
+                                            View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-shopping-bag" style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+                        <h4 style="color: var(--text-light); margin-bottom: 1rem;">No orders yet</h4>
+                        <p style="color: var(--text-light); margin-bottom: 2rem;">Start shopping to see your orders here</p>
+                        <a href="{{ url_for('products') }}" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                            Start Shopping
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Quick Actions -->
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin-top: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Quick Actions</h3>
+                    <div class="row">
+                        <div class="col-4">
+                            <a href="{{ url_for('products') }}" class="btn btn-outline" style="width: 100%; padding: 1rem; text-align: center;">
+                                <i class="fas fa-store" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><br>
+                                Shop Now
+                            </a>
+                        </div>
+                        <div class="col-4">
+                            <a href="{{ url_for('user_profile') }}" class="btn btn-outline" style="width: 100%; padding: 1rem; text-align: center;">
+                                <i class="fas fa-user-edit" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><br>
+                                Edit Profile
+                            </a>
+                        </div>
+                        <div class="col-4">
+                            <a href="{{ url_for('contact') }}" class="btn btn-outline" style="width: 100%; padding: 1rem; text-align: center;">
+                                <i class="fas fa-headset" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><br>
+                                Get Help
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

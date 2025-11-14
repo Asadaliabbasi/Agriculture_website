@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-3">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+                            <i class="fas fa-user" style="color: white; font-size: 2rem;"></i>
+                        </div>
+                        <h4 style="margin-bottom: 0.5rem;">{{ user.username }}</h4>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin: 0;">Member since {{ user.created_at.strftime('%b %Y') }}</p>
+                    </div>
+                    
+                    <nav>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline" style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_orders') }}" class="btn btn-outline" style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    My Orders
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">
+                                <a href="{{ url_for('user_profile') }}" class="btn btn-success" style="width: 100%; justify-content: flex-start; text-align: left;">
+                                    <i class="fas fa-user-edit"></i>
+                                    Profile
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-9">
+                <!-- Header -->
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="color: var(--primary); margin-bottom: 0.5rem;">My Profile</h1>
+                    <p style="color: var(--text-light); margin: 0;">Manage your account information and preferences</p>
+                </div>
+
+                <!-- Profile Form -->
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-6">
+                                <!-- Personal Information -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                        <i class="fas fa-user-circle"></i>
+                                        Personal Information
+                                    </h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="username">Username *</label>
+                                        <input type="text" id="username" name="username" class="form-control" 
+                                               value="{{ user.username }}" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email">Email Address *</label>
+                                        <input type="email" id="email" name="email" class="form-control" 
+                                               value="{{ user.email }}" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone" class="form-control" 
+                                               value="{{ user.phone if user.phone }}">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-6">
+                                <!-- Address Information -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Address Information
+                                    </h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="address">Shipping Address</label>
+                                        <textarea id="address" name="address" class="form-control" 
+                                                  rows="4" placeholder="Enter your complete shipping address">{{ user.address if user.address }}</textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Password Change -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                        <i class="fas fa-lock"></i>
+                                        Change Password
+                                    </h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="password">New Password</label>
+                                        <input type="password" id="password" name="password" class="form-control" 
+                                               placeholder="Leave blank to keep current password">
+                                        <small style="color: var(--text-light);">
+                                            Must be at least 6 characters long
+                                        </small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="confirm_password">Confirm New Password</label>
+                                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" 
+                                               placeholder="Confirm your new password">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div style="border-top: 1px solid var(--border); padding-top: 2rem; text-align: center;">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i>
+                                Update Profile
+                            </button>
+                            
+                            <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i>
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Account Statistics -->
+                <div class="row" style="margin-top: 2rem;">
+                    <div class="col-4">
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">
+                                {{ user.orders|length if user.orders else 0 }}
+                            </div>
+                            <div style="color: var(--text-light);">Total Orders</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">
+                                {{ ((user.created_at|string).split(' ')[0] if user.created_at else '2024') }}
+                            </div>
+                            <div style="color: var(--text-light);">Member Since</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">
+                                {{ (user.orders|selectattr('status', 'equalto', 'completed')|list|length) if user.orders else 0 }}
+                            </div>
+                            <div style="color: var(--text-light);">Completed Orders</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password confirmation validation
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    
+    function validatePassword() {
+        if (password.value !== confirmPassword.value) {
+            confirmPassword.style.borderColor = '#dc3545';
+            confirmPassword.setCustomValidity('Passwords do not match');
+        } else {
+            confirmPassword.style.borderColor = '';
+            confirmPassword.setCustomValidity('');
+        }
+    }
+    
+    password.addEventListener('input', validatePassword);
+    confirmPassword.addEventListener('input', validatePassword);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog.title }} - NewstartAgri Blog{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Blog Content -->
+            <div class="col-8">
+                <article style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <!-- Blog Header -->
+                    <header style="margin-bottom: 2rem;">
+                        <nav style="margin-bottom: 1rem;">
+                            <a href="{{ url_for('blogs') }}" style="color: var(--primary); text-decoration: none;">
+                                <i class="fas fa-arrow-left"></i> Back to Blog
+                            </a>
+                        </nav>
+                        
+                        <h1 style="color: var(--text); margin-bottom: 1rem; line-height: 1.3;">{{ blog.title }}</h1>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 2rem; color: var(--text-light); margin-bottom: 1.5rem;">
+                            <span><i class="fas fa-user"></i> {{ blog.author }}</span>
+                            <span><i class="fas fa-calendar"></i> {{ blog.created_at.strftime('%B %d, %Y') }}</span>
+                            <span><i class="fas fa-folder"></i> {{ blog.category }}</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                    </header>
+
+                    <!-- Featured Image -->
+                    <img src="{{ blog.image_url }}" alt="{{ blog.title }}" 
+                         style="width: 100%; height: 400px; object-fit: cover; border-radius: 10px; margin-bottom: 2rem;">
+
+                    <!-- Blog Content -->
+                    <div style="line-height: 1.8; color: var(--text);">
+                        {{ blog.content|safe }}
+                    </div>
+
+                    <!-- Blog Tags -->
+                    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            <span class="badge badge-primary">Organic Farming</span>
+                            <span class="badge badge-primary">Health Benefits</span>
+                            <span class="badge badge-primary">Seasonal Guide</span>
+                            <span class="badge badge-primary">Farming Tips</span>
+                        </div>
+                    </div>
+
+                    <!-- Share Buttons -->
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Share this article</h4>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <a href="#" class="social-link" style="background: #3b5998;">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" style="background: #1da1f2;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" style="background: #0077b5;">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link" style="background: #e4405f;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Comments Section -->
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin-top: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-comments"></i>
+                        Comments (3)
+                    </h3>
+                    
+                    <!-- Comment Form -->
+                    <form style="margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <textarea class="form-control" rows="4" placeholder="Join the discussion..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i>
+                            Post Comment
+                        </button>
+                    </form>
+
+                    <!-- Comments List -->
+                    <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                        <!-- Comment 1 -->
+                        <div style="margin-bottom: 2rem;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="User" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <div style="font-weight: bold;">Asad Ali</div>
+                                    <div style="color: var(--text-light); font-size: 0.9rem;">2 days ago</div>
+                                </div>
+                            </div>
+                            <p style="color: var(--text); line-height: 1.6;">
+                                Great article! I've been implementing these organic farming practices on my small farm and the results have been amazing.
+                            </p>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div style="margin-bottom: 2rem; margin-left: 2rem;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="User" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <div style="font-weight: bold;">ishfaque</div>
+                                    <div style="color: var(--text-light); font-size: 0.9rem;">1 week ago</div>
+                                </div>
+                            </div>
+                            <p style="color: var(--text); line-height: 1.6;">
+                                Thanks for sharing these tips! The seasonal guide was particularly helpful for planning my garden.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-4">
+                <!-- About Author -->
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">About the Author</h4>
+                    <div style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                             alt="Author" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                        <h5 style="margin-bottom: 0.5rem;">{{ blog.author }}</h5>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Agricultural expert with 15+ years of experience in organic farming and sustainable practices.
+                        </p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <a href="#" class="social-link" style="width: 35px; height: 35px;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" style="width: 35px; height: 35px;">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Posts -->
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Recent Posts</h4>
+                    {% for recent_blog in recent_blogs %}
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+                        <img src="{{ recent_blog.image_url }}" alt="{{ recent_blog.title }}" 
+                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;">
+                        <div>
+                            <h6 style="margin: 0; line-height: 1.3;">
+                                <a href="{{ url_for('blog_detail', id=recent_blog.id) }}" 
+                                   style="color: var(--text); text-decoration: none;">
+                                    {{ recent_blog.title[:50] }}...
+                                </a>
+                            </h6>
+                            <small style="color: var(--text-light);">{{ recent_blog.created_at.strftime('%b %d') }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Categories -->
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Categories</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        {% for category in categories %}
+                        <li style="margin-bottom: 0.5rem;">
+                            <a href="{{ url_for('blogs', category=category[0]) }}" 
+                               style="color: var(--text); text-decoration: none; display: flex; justify-content: space-between;">
+                                <span>{{ category[0] }}</span>
+                                <span class="badge badge-primary">12</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block title %}Blogs Management - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-header">
+        <h1 class="admin-title">Blogs Management</h1>
+        <a href="{{ url_for('admin.add_blog') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Blog
+        </a>
+    </div>
+
+    <!-- Blogs Grid -->
+    <div class="blogs-grid">
+        {% for blog in blogs %}
+        <div class="blog-card">
+            <div class="blog-image">
+                {% if blog.image %}
+                <img src="{{ url_for('static', filename='images/blogs/' + blog.image) }}" alt="{{ blog.title }}">
+                {% else %}
+                <div class="blog-image-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+                {% endif %}
+                <div class="blog-actions">
+                  <a href="{{ url_for('admin.edit_blog', blog_id=blog.id) }}" class="btn-action btn-edit">
+                   <i class="fas fa-edit"></i>
+                     </a>
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-action btn-delete" data-bs-toggle="modal" 
+                            data-bs-target="#deleteBlogModal{{ blog.id }}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="blog-content">
+                <h3 class="blog-title">{{ blog.title }}</h3>
+                <p class="blog-excerpt">{{ blog.content[:100] }}{% if blog.content|length > 100 %}...{% endif %}</p>
+                <div class="blog-meta">
+                    <span class="blog-date">
+                        <i class="fas fa-calendar"></i>
+                        {{ blog.created_at.strftime('%d %b, %Y') }}
+                    </span>
+                    <span class="blog-status status-{{ blog.status }}">
+                        {{ blog.status|title }}
+                    </span>
+                </div>
+                <div class="blog-stats">
+                    <span class="stat">
+                        <i class="fas fa-eye"></i>
+                        {{ blog.views }} views
+                    </span>
+                    <span class="stat">
+                        <i class="fas fa-comments"></i>
+                        {{ blog.comments|length }} comments
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Blog Modal -->
+        <div class="modal fade" id="deleteBlogModal{{ blog.id }}" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Delete Blog</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete "<strong>{{ blog.title }}</strong>"?</p>
+                        <p class="text-danger">This action cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <form method="POST" action="{{ url_for('admin.delete_blog', blog_id=blog.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-danger">Delete Blog</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+<script>
+function editBlog(blogId) {
+    window.location.href = `/admin/edit-blog/${blogId}`;
+}
+</script>
+    <!-- Empty State -->
+    {% if not blogs %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-blog"></i>
+        </div>
+        <h3>No Blogs Yet</h3>
+        <p>Start creating amazing content for your audience.</p>
+        <a href="{{ url_for('admin.add_blog') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create Your First Blog
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.admin-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.admin-title {
+    color: #2c3e50;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.blog-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+}
+
+.blog-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.05);
+}
+
+.blog-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-size: 48px;
+}
+
+.blog-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.blog-card:hover .blog-actions {
+    opacity: 1;
+}
+
+.btn-action {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-edit {
+    background: rgba(52, 152, 219, 0.9);
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #3498db;
+}
+
+.btn-delete {
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #e74c3c;
+}
+
+.blog-content {
+    padding: 20px;
+}
+
+.blog-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.blog-excerpt {
+    color: #7f8c8d;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.blog-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.blog-date {
+    font-size: 12px;
+    color: #95a5a6;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.blog-status {
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-published {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-draft {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-archived {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.blog-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #95a5a6;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.empty-icon {
+    font-size: 64px;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #7f8c8d;
+    margin-bottom: 25px;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 20px;
+}
+
+.modal-title {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    border-top: 1px solid #dee2e6;
+    padding: 20px;
+    gap: 10px;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #545b62;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+</style>
+
+<script>
+function editBlog(blogId) {
+    window.location.href = `/admin/edit-blog/${blogId}`;
+}
+</script>
+{% endblock %}

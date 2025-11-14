@@ -1,0 +1,714 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-header">
+            <h1 class="contact-title">Contact Us</h1>
+            <p class="contact-subtitle">
+                We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            </p>
+        </div>
+
+        <div class="contact-content">
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <div class="form-card">
+                    <div class="form-header">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Send us a Message</h3>
+                    </div>
+                    
+                    <form method="POST" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group-half">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" id="name" name="name" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group-half">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" 
+                                   placeholder="Optional">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" class="form-control" rows="6" 
+                                      placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info-section">
+                <!-- Contact Info -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <h4>Get in Touch</h4>
+                    </div>
+                    
+                    <div class="info-items">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h5>Visit Us</h5>
+                                <p>khoski, Badin<br>Sindh, Pakistan Postal Code 72260</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h5>Call Us</h5>
+                                <p>0316-3506800<br>Mon-Fri: 8:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h5>Email Us</h5>
+                                <p>info@newstartagri.com<br>support@newstartagri.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="hours-card">
+                    <div class="info-header">
+                        <h4>Business Hours</h4>
+                    </div>
+                    
+                    <div class="hours-list">
+                        <div class="hour-item">
+                            <span class="day">Monday - Friday</span>
+                            <span class="time">8:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="day">Saturday</span>
+                            <span class="time">9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="day">Sunday</span>
+                            <span class="time">10:00 AM - 4:00 PM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>We're available 24/7 for urgent farming inquiries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+            <div class="map-card">
+                <div class="map-header">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Find Us</h3>
+                </div>
+                
+                <!-- Map Placeholder -->
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <i class="fas fa-map"></i>
+                        <p>Interactive Map Location</p>
+                        <p class="map-address">Khoski, Badin, Sindh</p>
+                    </div>
+                </div>
+                
+                <div class="map-actions">
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-directions"></i>
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-card">
+                <div class="faq-grid">
+                    <div class="faq-column">
+                        <div class="faq-item">
+                            <h4 class="faq-question">
+                                <i class="fas fa-question-circle"></i>
+                                How fresh are your products?
+                            </h4>
+                            <p class="faq-answer">
+                                All our products are harvested within 24 hours of delivery and delivered fresh to your doorstep.
+                            </p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4 class="faq-question">
+                                <i class="fas fa-question-circle"></i>
+                                Do you offer organic products?
+                            </h4>
+                            <p class="faq-answer">
+                                Yes, all our products are 100% organic and certified by relevant agricultural authorities.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-column">
+                        <div class="faq-item">
+                            <h4 class="faq-question">
+                                <i class="fas fa-question-circle"></i>
+                                What's your delivery area?
+                            </h4>
+                            <p class="faq-answer">
+                                We currently deliver within a 50-mile radius. Contact us to check if we serve your area.
+                            </p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4 class="faq-question">
+                                <i class="fas fa-question-circle"></i>
+                                Can I visit your farm?
+                            </h4>
+                            <p class="faq-answer">
+                                Yes! We offer farm tours every Saturday. Book in advance through our contact form.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-actions">
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-question-circle"></i>
+                        View All FAQs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Main Section */
+.contact-section {
+    padding: 40px 0;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-title {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.contact-subtitle {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Main Content Layout */
+.contact-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* Form Section */
+.contact-form-section {
+    grid-column: 1;
+}
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.form-header i {
+    color: #28a745;
+    font-size: 1.5rem;
+}
+
+.form-header h3 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+/* Form Styles */
+.contact-form {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 0;
+}
+
+.form-group-half {
+    margin-bottom: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+.form-control:hover {
+    border-color: #bdc3c7;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-submit {
+    background: #28a745;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-submit:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Contact Info Section */
+.contact-info-section {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-card,
+.hours-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.info-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.info-header h4 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* Info Items */
+.info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    background: #e8f5e8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #28a745;
+    font-size: 1rem;
+}
+
+.info-content h5 {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.info-content p {
+    margin: 0;
+    color: #7f8c8d;
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+/* Business Hours */
+.hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hour-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.day {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.time {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.hours-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e9ecef;
+}
+
+.hours-note i {
+    color: #17a2b8;
+    margin-top: 2px;
+}
+
+.hours-note p {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Map Section */
+.map-section {
+    margin: 50px 0;
+}
+
+.map-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.map-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    justify-content: center;
+}
+
+.map-header i {
+    color: #dc3545;
+    font-size: 1.5rem;
+}
+
+.map-header h3 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.map-placeholder {
+    background: #f8f9fa;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #dee2e6;
+}
+
+.map-content {
+    text-align: center;
+    color: #6c757d;
+}
+
+.map-content i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #bdc3c7;
+}
+
+.map-content p {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.map-address {
+    font-size: 0.9rem !important;
+    color: #7f8c8d !important;
+}
+
+.map-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* FAQ Section */
+.faq-section {
+    margin: 50px 0;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.faq-header h2 {
+    color: #2c3e50;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.faq-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.faq-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.faq-item {
+    padding: 0;
+}
+
+.faq-question {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.faq-question i {
+    color: #28a745;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    color: #7f8c8d;
+    margin: 0;
+    line-height: 1.6;
+    padding-left: 28px;
+}
+
+.faq-actions {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .contact-title {
+        font-size: 2rem;
+    }
+    
+    .form-card,
+    .info-card,
+    .hours-card,
+    .map-card,
+    .faq-card {
+        padding: 20px;
+    }
+    
+    .contact-header {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .contact-title {
+        font-size: 1.8rem;
+    }
+    
+    .form-header,
+    .map-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .info-icon {
+        align-self: center;
+    }
+}
+
+/* Animation Effects */
+.form-card,
+.info-card,
+.hours-card,
+.map-card,
+.faq-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover,
+.info-card:hover,
+.hours-card:hover,
+.map-card:hover,
+.faq-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* Focus States */
+.form-control:focus,
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.3);
+}
+</style>
+{% endblock %}

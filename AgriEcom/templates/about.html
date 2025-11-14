@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">About NewstartAgri</h1>
+        
+        <div class="row" style="margin-bottom: 4rem;">
+            <div class="col-6">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Our Story</h2>
+                    <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                        Founded in 2020, NewstartAgri began as a small family farm with a simple mission: to provide fresh, 
+                        organic produce directly to our community. What started as a humble venture has grown into a trusted 
+                        platform connecting local farmers with health-conscious consumers.
+                    </p>
+                    <p style="line-height: 1.8;">
+                        We believe that everyone deserves access to fresh, nutritious food that's grown sustainably and 
+                        ethically. Our commitment to quality and transparency has made us a leader in the farm-to-table movement.
+                    </p>
+                </div>
+            </div>
+            <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Our Farm" style="width: 100%; height: 300px; object-fit: cover; border-radius: 15px;">
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom: 4rem;">
+            <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Our Mission" style="width: 100%; height: 300px; object-fit: cover; border-radius: 15px;">
+            </div>
+            <div class="col-6">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Our Mission</h2>
+                    <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                        To revolutionize the way people access fresh food by creating a direct connection between local farmers 
+                        and consumers. We're committed to promoting sustainable agriculture while supporting our farming community.
+                    </p>
+                    <ul style="line-height: 1.8; list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Promote sustainable farming practices</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Support local farming communities</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Provide fresh, organic products</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Ensure fair prices for farmers and consumers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 class="section-title">Our Values</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We practice and promote farming methods that protect our environment for future generations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community</h3>
+                    <p>Building strong relationships between farmers and consumers is at the heart of what we do.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Quality</h3>
+                    <p>We never compromise on the quality and freshness of our products.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Transparency</h3>
+                    <p>We believe in complete transparency about our farming practices and pricing.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div style="text-align: center;">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="products-grid">
+                <div class="product-card" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Team Member" class="product-image" style="border-radius: 50%; width: 150px; height: 150px; margin: 0 auto;">
+                    <h3>Ishfaque Hussain</h3>
+                    <p class="product-description" style="color: var(--primary); font-weight: bold;">Founder & CEO</p>
+                    <p>With over 20 years of farming experience, Ishfaque Hussain our mission to connect farms with families.</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <img src="https://cdn.pixabay.com/photo/2020/09/17/18/24/vendetta-5580043_640.jpg" 
+                         alt="Team Member" class="product-image" style="border-radius: 50%; width: 150px; height: 150px; margin: 0 auto;">
+                    <h3>Asad Ali</h3>
+                    <p class="product-description" style="color: var(--primary); font-weight: bold;">Head of Operations</p>
+                    <p>Asad ali ensures our supply chain runs smoothly from farm to your doorstep.</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Team Member" class="product-image" style="border-radius: 50%; width: 150px; height: 150px; margin: 0 auto;">
+                    <h3>Hasnain</h3>
+                    <p class="product-description" style="color: var(--primary); font-weight: bold;">Agricultural Expert</p>
+                    <p>Hasnain our farming practices and ensures we maintain the highest quality standards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

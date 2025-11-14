@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Shopping Cart</h1>
+        
+        {% if cart_items %}
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-8">
+                <div class="cart-items">
+                    {% for item in cart_items %}
+                    <div class="cart-item fade-in">
+                        <!-- Safe image access -->
+                        {% if item is mapping and item.product is defined and item.product.image_url is defined %}
+                            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="cart-item-image">
+                        {% else %}
+                            <img src="/static/images/default-product.jpg" alt="Product Image" class="cart-item-image">
+                        {% endif %}
+                        
+                        <div class="cart-item-details">
+                            <!-- Safe product name access -->
+                            <h4>
+                                {% if item is mapping and item.product is defined and item.product.name is defined %}
+                                    {{ item.product.name }}
+                                {% else %}
+                                    Product Name Unavailable
+                                {% endif %}
+                            </h4>
+                            
+                            <!-- Safe price access -->
+                            <p class="cart-item-price">
+                                ${{ "%.2f"|format(item.product.price) if (item is mapping and item.product is defined and item.product.price is defined) else "0.00" }} each
+                            </p>
+                            
+                            <div class="quantity-controls">
+                                <form method="POST" action="{{ url_for('update_cart') }}" style="display: flex; align-items: center; gap: 1rem;">
+                                    <!-- Safe product ID access -->
+                                    <input type="hidden" name="product_id" value="{{ item.product.id if (item is mapping and item.product is defined and item.product.id is defined) else '' }}">
+                                    
+                                    <button type="button" class="quantity-btn minus-btn">-</button>
+                                    
+                                    <!-- Safe quantity and stock access -->
+                                    <input type="number" name="quantity" 
+                                           value="{{ item.quantity if (item is mapping and item.quantity is defined) else 1 }}" 
+                                           min="1" 
+                                           max="{{ item.product.stock if (item is mapping and item.product is defined and item.product.stock is defined) else 99 }}" 
+                                           class="quantity-input form-control" style="width: 80px; text-align: center;">
+                                    
+                                    <button type="button" class="quantity-btn plus-btn">+</button>
+                                    <button type="submit" class="btn btn-sm btn-outline" style="margin-left: 1rem;">
+                                        <i class="fas fa-sync-alt"></i>
+                                        Update
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: right;">
+                            <!-- Safe total calculation -->
+                            <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary); margin-bottom: 0.5rem;">
+                                ${{ "%.2f"|format(item.total) if (item is mapping and item.total is defined) else "0.00" }}
+                            </div>
+                            
+                            <!-- Safe remove button -->
+                            {% if item is mapping and item.product is defined and item.product.id is defined %}
+                                <a href="{{ url_for('remove_from_cart', product_id=item.product.id) }}" 
+                                   class="btn btn-sm btn-danger remove-from-cart" 
+                                   data-product-id="{{ item.product.id }}">
+                                    <i class="fas fa-trash"></i>
+                                    Remove
+                                </a>
+                            {% else %}
+                                <button class="btn btn-sm btn-danger" disabled>
+                                    <i class="fas fa-trash"></i>
+                                    Remove
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Continue Shopping -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="{{ url_for('products') }}" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i>
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="col-4">
+                <div class="cart-summary">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Order Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal ({{ cart_items|length }} items):</span>
+                        <span>${{ "%.2f"|format(subtotal) if subtotal is defined else "0.00" }}</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>
+                            {% if shipping is defined and shipping > 0 %}
+                                ${{ "%.2f"|format(shipping) }}
+                            {% else %}
+                                FREE
+                            {% endif %}
+                        </span>
+                    </div>
+                    
+                    {% if shipping is defined and shipping > 0 %}
+                    <div class="summary-row" style="font-size: 0.9rem; color: var(--text-light);">
+                        <span>Free shipping on orders over $100</span>
+                        <span></span>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span>${{ "%.2f"|format(total) if total is defined else "0.00" }}</span>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="{{ url_for('checkout') }}" class="btn btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                            <i class="fas fa-lock"></i>
+                            Proceed to Checkout
+                        </a>
+                    </div>
+
+                    <!-- Security Badges -->
+                    <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem;">
+                            <i class="fas fa-shield-alt" style="color: var(--primary); font-size: 1.2rem;"></i>
+                            <i class="fas fa-lock" style="color: var(--primary); font-size: 1.2rem;"></i>
+                            <i class="fas fa-truck" style="color: var(--primary); font-size: 1.2rem;"></i>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">
+                            <strong>Secure Checkout</strong><br>
+                            Your payment information is encrypted and secure
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Empty Cart -->
+        <div style="text-align: center; padding: 4rem; background: var(--white); border-radius: 15px; box-shadow: var(--shadow);">
+            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-light); margin-bottom: 1rem;">Your cart is empty</h3>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                Looks like you haven't added any items to your cart yet.
+            </p>
+            <a href="{{ url_for('products') }}" class="btn btn-primary">
+                <i class="fas fa-shopping-bag"></i>
+                Start Shopping
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Quantity controls in cart
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    
+    quantityInputs.forEach(input => {
+        const minusBtn = input.previousElementSibling;
+        const plusBtn = input.nextElementSibling;
+        
+        if (minusBtn && plusBtn) {
+            minusBtn.addEventListener('click', () => {
+                const currentValue = parseInt(input.value);
+                if (currentValue > 1) {
+                    input.value = currentValue - 1;
+                    // Auto-update when clicking +/-
+                    input.closest('form').submit();
+                }
+            });
+
+            plusBtn.addEventListener('click', () => {
+                const currentValue = parseInt(input.value);
+                const maxStock = parseInt(input.max);
+                if (currentValue < maxStock) {
+                    input.value = currentValue + 1;
+                    // Auto-update when clicking +/-
+                    input.closest('form').submit();
+                }
+            });
+        }
+    });
+
+    // Remove from cart confirmation
+    const removeButtons = document.querySelectorAll('.remove-from-cart');
+    removeButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const cartItem = this.closest('.cart-item');
+            const productNameElement = cartItem.querySelector('h4');
+            const productName = productNameElement ? productNameElement.textContent : 'this product';
+            
+            if (confirm(`Are you sure you want to remove "${productName}" from your cart?`)) {
+                window.location.href = this.href;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

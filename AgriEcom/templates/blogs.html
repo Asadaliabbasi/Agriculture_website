@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - NewstartAgri{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Our Blog</h1>
+        <p style="text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 3rem auto;">
+            Discover the latest farming tips, seasonal guides, and health benefits of organic produce
+        </p>
+
+        <!-- Blog Categories -->
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="display: inline-flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                <a href="{{ url_for('blogs') }}" 
+                   class="btn btn-sm {{ 'btn-success' if not request.args.get('category') else 'btn-outline' }}"
+                   style="color: {{ 'var(--text)' if request.args.get('category') else '' }};">
+                    All Posts
+                </a>
+                {% for category in categories %}
+                <a href="{{ url_for('blogs', category=category[0]) }}" 
+                   class="btn btn-sm {{ 'btn-success' if request.args.get('category') == category[0] else 'btn-outline' }}"
+                   style="color: {{ 'var(--text)' if request.args.get('category') != category[0] else '' }};">
+                    {{ category[0] }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blogs-grid">
+            {% for blog in blogs %}
+            <div class="blog-card fade-in">
+                <img src="{{ blog.image_url }}" alt="{{ blog.title }}" class="blog-image" loading="lazy">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-folder"></i> {{ blog.category }}</span>
+                        <span><i class="fas fa-calendar"></i> {{ blog.created_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                    <h3>{{ blog.title }}</h3>
+                    <p>{{ blog.excerpt or blog.content[:150] }}...</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <span style="color: var(--text-light); font-size: 0.9rem;">
+                            <i class="fas fa-user"></i> {{ blog.author }}
+                        </span>
+                        <a href="{{ url_for('blog_detail', id=blog.id) }}" class="btn btn-outline btn-sm">
+                            Read More
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+                <i class="fas fa-newspaper" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+                <h3 style="color: var(--text-light); margin-bottom: 1rem;">No blog posts found</h3>
+                <p style="color: var(--text-light);">
+                    {% if request.args.get('category') %}
+                        No posts found in category "{{ request.args.get('category') }}"
+                    {% else %}
+                        No blog posts available at the moment
+                    {% endif %}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 3rem; border-radius: 15px; text-align: center; margin-top: 4rem;">
+            <h2 style="margin-bottom: 1rem;">Stay Updated</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">
+                Subscribe to our newsletter and never miss new blog posts and farming tips
+            </p>
+            <form style="display: flex; gap: 1rem; max-width: 400px; margin: 0 auto;">
+                <input type="email" placeholder="Enter your email" 
+                       style="flex: 1; padding: 12px 15px; border: none; border-radius: 50px; font-size: 1rem;">
+                <button type="submit" class="btn" style="background: var(--secondary); color: white;">
+                    <i class="fas fa-paper-plane"></i>
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
